@@ -198,6 +198,95 @@
       "summary": "Closed by the founder on 2026-10-31 before any evidence was pulled: the positioning changed to the elevator pitch (DSC-19) and the hero moves to the plugin-first, three-pillar version (goal G-002).",
       "status": "pending",
       "requestedAt": "2026-10-31T13:16:35.434Z"
+    },
+    {
+      "id": "engagement-landing-1797033882254",
+      "type": "engagement-snapshot",
+      "recordPath": "contract/engagement/landing.mdx",
+      "surface": "landing",
+      "hypothesis": "Landing engagement — 113 visitors, 0 installs",
+      "metric": "install conversion",
+      "baselineRate": 0,
+      "variantRate": null,
+      "sessions": 113,
+      "confidenceLevel": 0.5,
+      "context": "Over 30d: 113 unique visitors, 136 pageviews, 0 ran the install command (0% conversion). CTAs — hero 0, nav 0. Top sections: hero, pricing, roles.",
+      "proposal": "low conversion — flag for an experiment",
+      "_posthogData": {
+        "surface": "landing",
+        "period_days": 30,
+        "fetched_at": "2026-12-12",
+        "unique_visitors": 113,
+        "pageviews": 136,
+        "install_copies": 0,
+        "install_persons": 0,
+        "install_conversion": 0,
+        "cta_clicks": {
+          "hero": 0,
+          "nav": 0
+        },
+        "sections": [
+          {
+            "section": "hero",
+            "views": 15
+          },
+          {
+            "section": "pricing",
+            "views": 9
+          },
+          {
+            "section": "roles",
+            "views": 9
+          },
+          {
+            "section": "faq",
+            "views": 8
+          },
+          {
+            "section": "commands",
+            "views": 7
+          },
+          {
+            "section": "how-it-works",
+            "views": 7
+          },
+          {
+            "section": "rules",
+            "views": 6
+          },
+          {
+            "section": "bottom-cta",
+            "views": 5
+          },
+          {
+            "section": "what-it-does",
+            "views": 5
+          },
+          {
+            "section": "proof",
+            "views": 4
+          },
+          {
+            "section": "loop",
+            "views": 4
+          },
+          {
+            "section": "improves",
+            "views": 4
+          },
+          {
+            "section": "report-hero",
+            "views": 1
+          },
+          {
+            "section": "report-steps",
+            "views": 1
+          }
+        ],
+        "source": "live"
+      },
+      "requestedAt": "2026-12-12T00:04:42.254Z",
+      "status": "pending"
     }
   ]
 }
