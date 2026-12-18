@@ -23,6 +23,7 @@ export const FUNNEL_EVENTS: FunnelEvent[] = [
   { event: "section_viewed", stage: "acquisition", source: "web", meaning: "a section scrolled into view" },
   { event: "install_cta_clicked", stage: "acquisition", source: "web", meaning: "nav or pricing → the install commands" },
   { event: "install_command_copied", stage: "activation", source: "web", meaning: "copied a plugin install command", where: { channel: "plugin" } },
+  { event: "discovery_call_requested", stage: "acquisition", source: "web", meaning: "asked for a 30-minute discovery call (no designer on the team)" },
   { event: "sponsor_clicked", stage: "revenue", source: "web", meaning: "opened the sponsor page" },
   { event: "setup_requested", stage: "revenue", source: "web", meaning: "started a setup conversation (the paid service)" },
   { event: "$pageview", stage: "referral", source: "web", meaning: "a visit from the plugin README or a shared link", where: { utm_source: ["plugin"] } },

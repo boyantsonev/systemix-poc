@@ -7,7 +7,7 @@
 // Not in marketing copy: "agent" as the product's name, the loop as a noun on its own, ghost mode,
 // autonomy, "the rot".
 
-import { SETUP_MAILTO, SPONSOR_URL, setupPrice } from "@/lib/pricing";
+import { DISCOVERY_MAILTO, SETUP_MAILTO, SPONSOR_URL, setupPrice } from "@/lib/pricing";
 
 export const GITHUB_URL = "https://github.com/boyantsonev/systemix-poc";
 // the studio's own guide, until it has a docs site (the /docs pages describe the older plugin)
@@ -213,6 +213,15 @@ export const howItWorks = {
     { n: "2", title: "Run /product-studio:check", body: "It works before any setup: the starter rules and an audit of your UI, and nothing is written." },
     { n: "3", title: "Run /product-studio:setup", body: "A designer approves the tokens on a preview page and every file before it's written." },
   ],
+};
+
+// ── Discovery: a 30-minute call for teams with no designer ───────────────────
+
+export const talk = {
+  heading: "Building UI with AI agents and no designer?",
+  body: "Talk to us for 30 minutes about how your team builds UI today. We'll run the audit on your repo and walk you through it live. It's free.",
+  cta: { label: "Book 30 minutes", href: DISCOVERY_MAILTO, event: "discovery_call_requested" as const },
+  note: "Opens an email with three short questions.",
 };
 
 // ── The offer: the studio is free; a designer setting it up is what we sell ──

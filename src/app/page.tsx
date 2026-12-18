@@ -13,6 +13,7 @@ import {
   GoalLoop,
   Improves,
   Roles,
+  TalkToUs,
   Pricing,
   Rules,
 } from "@/components/landing/sections";
@@ -55,6 +56,9 @@ export default function LandingPage() {
           </SectionTrack>
           <SectionTrack name="how-it-works">
             <HowItWorks />
+          </SectionTrack>
+          <SectionTrack name="talk">
+            <TalkToUs />
           </SectionTrack>
           <SectionTrack name="pricing">
             <Pricing />

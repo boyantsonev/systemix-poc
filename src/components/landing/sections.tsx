@@ -19,6 +19,7 @@ import {
   howItWorks,
   improves,
   roles,
+  talk,
   nav,
   commands,
   offer,
@@ -323,6 +324,29 @@ export function HowItWorks() {
             <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{s.body}</p>
           </div>
         ))}
+      </div>
+    </Section>
+  );
+}
+
+// ── Discovery: a 30-minute call for teams with no designer ───────────────────
+
+export function TalkToUs() {
+  return (
+    <Section id="talk">
+      <div className="flex flex-col items-start justify-between gap-6 rounded-[var(--radius-screen)] border border-highlight bg-card p-7 shadow-[var(--shadow-panel)] md:flex-row md:items-center">
+        <div className="max-w-xl">
+          <p data-reveal-line="0" className="text-[1.35rem] font-bold leading-snug text-foreground">{talk.heading}</p>
+          <p data-reveal-line="1" className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{talk.body}</p>
+        </div>
+        <div data-reveal-line="2" className="flex shrink-0 flex-col items-start gap-2">
+          <Button size="sm" asChild>
+            <TrackedLink href={talk.cta.href} event={talk.cta.event} location="talk">
+              {talk.cta.label}
+            </TrackedLink>
+          </Button>
+          <span className="font-mono text-[11px] text-muted-foreground">{talk.note}</span>
+        </div>
       </div>
     </Section>
   );
