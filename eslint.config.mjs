@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     "src/vendor/**",
     // the product studio: a CommonJS CLI with its own Jest suite (product-studio/package.json)
     "product-studio/**",
+    // this repo's own studio: its bad-work samples break the rules on purpose
+    "studio/rules/**",
   ]),
 ]);
 
