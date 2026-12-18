@@ -28,3 +28,12 @@ fleet comes first; its rules and approvals become the layer every agent obeys.
 **Tension to resolve in Define.** A team with no designer has nobody to approve design gates. Who
 rules at a gate in that team: the founder or PM, the lead engineer, the founder's studio as a
 remote design lead, or the fleet itself for low-risk calls?
+
+## Round 3 (2026-12-18)
+
+| Question | Answer | What it means |
+|---|---|---|
+| Which roles can the first fleet not ship without? | **All four**: design system steward, UI reviewer, prototyper, UX writer + researcher | Four roles in v1. The fleet needs one orchestrator that routes work between them and holds the gates, so a team talks to one front door, not four agents. |
+| Who decides at a gate in a team with no designer? | **The founder or PM** | Every gate must be decidable by a non-designer: plain words, a recommendation, the evidence, and what happens if they pick wrong. That becomes a rule for every role. |
+| What does the free audit give? | **A scored report**: a readiness score and the top problems, from their own repo, in minutes | The `check --score` and audit commands are already most of it. The report's job is to make the two paid tiers the obvious next step. |
+| How many teams can be interviewed this month? Is Case A usable publicly? | **None yet** | Recruiting is the first job of Discover. Case A stays internal until its permission is settled: use it as our evidence, not as a public proof story. |

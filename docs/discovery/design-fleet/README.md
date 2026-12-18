@@ -25,5 +25,8 @@ he named: where is the value when everyone has an agent and every tool has one?
 
 - [x] Desk research (`desk-research.md`)
 - [x] Case A written up (`case-a.md`)
-- [ ] Founder interview: round 1 done, round 2 next (`interview.md`)
+- [x] Founder interview: rounds 1–3 (`interview.md`)
+- [x] Research plan and screener (`research-plan.md`)
+- [x] Define drafted as hypotheses (`define.md`)
+- [ ] Recruiting: landing line, LinkedIn post, communities (none reached yet)
 - [ ] Buyer interviews (0 of 5)
