@@ -1,0 +1,1 @@
+{ "mcpServers": { "studio": { "command": "node", "args": ["spikes/engine/studio-mcp.mjs"] } } }

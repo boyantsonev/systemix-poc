@@ -1,0 +1,16 @@
+{
+  "name": "systemix-engine-spike",
+  "private": true,
+  "type": "module",
+  "description": "Engine spike: studio MCP server, Cedar gate rules, A2UI verdict surface, AG-UI endpoint",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@ag-ui/core": "1.0.6",
+    "@cedar-policy/cedar-wasm": "4.16.0"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1"
+  }
+}

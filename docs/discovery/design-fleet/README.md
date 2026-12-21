@@ -33,4 +33,5 @@ he named: where is the value when everyone has an agent and every tool has one?
 - [x] Architecture option: OpenBot + A2UI + MCP (`architecture.md`), to spike
 - [x] Vision input: the evidence canvas (`vision.md`)
 - [x] Spike part 1: mission control built two ways; the founder chose the app canvas (`spike.md`)
-- [ ] Spike part 2: the engine (OpenBot, Cedar, the studio as an MCP server)
+- [x] Spike part 2: the engine; the contract works, OpenBot not run here (`spike-engine.md`)
+- [ ] Connect the reviewer to a running OpenBot (founder's machine: Docker, Intelligence licence, API key)

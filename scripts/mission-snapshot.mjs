@@ -126,7 +126,7 @@ const tasks = [
     id: "openbot",
     title: "Confirm the engine",
     ask: "Is CopilotKit's OpenBot the one you meant?",
-    evidence: "The engine half of the spike waits on this.",
+    evidence: "The engine spike ran without it: OpenBot needs Docker and a separate Intelligence licence.",
     step: null,
   },
 ].map((t) => ({ ...t, kind: "task", ruling: taskRulings[t.id] ?? null }));

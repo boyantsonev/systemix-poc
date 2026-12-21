@@ -2,7 +2,7 @@
 
 Run on 2026-12-21. Question: should Systemix's own mission control live in our web app on a canvas
 library, or in a Claude artifact? Both were built from the same data so the comparison is fair.
-The engine half (OpenBot, Cedar, the studio as an MCP server) is part 2 and has not started.
+The engine half (OpenBot, Cedar, the studio as an MCP server) is part 2: `spike-engine.md`.
 
 ## What was built
 
@@ -72,8 +72,7 @@ Still first: connect the site's PostHog project, because the analytics lens driv
 
 - Live data in either variant. The artifact's mcp and connector capabilities are untried.
 - An A2UI renderer: the data has the right shape, but no A2UI code renders it.
-- Part 2, the engine: OpenBot locally (Docker may not be available here), the UI reviewer bot,
-  the Cedar gate rule, and the licence and cost per run.
+- Part 2, the engine: see `spike-engine.md`.
 
 ## Rerun it
 

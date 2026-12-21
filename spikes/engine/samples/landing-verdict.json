@@ -1,0 +1,28 @@
+{
+  "run": {
+    "model": "sonnet",
+    "turns": 4,
+    "cost_usd": 0.0763,
+    "ms": 5495,
+    "date": "2026-12-21"
+  },
+  "verdict": {
+    "result": "pass with flags",
+    "summary": "The landing page has no blocking issues, but 43 text sizes bypass the type scale. That is exactly what open goal G-001 (landing-type-scale) is about, and it is waiting on Boyan Tsonev's review.",
+    "blocks": [],
+    "flags": [
+      {
+        "rule": "T4 no arbitrary text sizes",
+        "count": 43,
+        "example": "src/components/landing/LandingHero.tsx:13",
+        "why": "Sizes like text-[13px] skip the type scale. 34 are in sections.tsx, 4 in LoopDiagram.tsx, 2 each in LandingHero.tsx and MobileNav.tsx, and a few are as small as 9–10px."
+      }
+    ],
+    "questions": [
+      "C1: Is there more than one primary button on this view?",
+      "A2: Does every input, select and textarea have a visible label? (This is a block-level question, so a person must confirm it.)",
+      "G-001 waits on the reviewer, Boyan Tsonev, at step product.evals. Is this T4 result the evidence for that ruling?"
+    ],
+    "proposal": "Replace the 43 text-[Npx] values with type-scale tokens, starting with sections.tsx (34 of them), then have a person approve."
+  }
+}

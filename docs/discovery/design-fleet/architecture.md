@@ -115,7 +115,8 @@ It builds the canvas two ways to decide where it lives:
 - our own web app on a canvas library;
 - a Claude artifact.
 
-Part 1 (where it lives) is done: see `spike.md`. The original steps stay as the engine underneath.
+Part 1 (where it lives) is done: see `spike.md`. Part 2 (the engine) is done as far as it can run
+without Docker: see `spike-engine.md`. The original plan:
 
 1. Run OpenBot locally (Docker). Add one Bot: the UI reviewer, on the Claude Agent SDK, behind
    AG-UI, with the studio CLI as an MCP server.
