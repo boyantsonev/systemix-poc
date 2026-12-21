@@ -108,6 +108,15 @@ of AG-UI.
 
 ## A spike to settle it (one to two weeks)
 
+Since round 4, the spike builds **Systemix's own mission control**: one canvas of Systemix's
+journey (visit → install → check → setup → paid) with its four signal lenses and decision cards.
+It builds the canvas two ways to decide where it lives:
+
+- our own web app on a canvas library;
+- a Claude artifact.
+
+The original steps stay as the engine underneath.
+
 1. Run OpenBot locally (Docker). Add one Bot: the UI reviewer, on the Claude Agent SDK, behind
    AG-UI, with the studio CLI as an MCP server.
 2. Ask it, in OpenBot and in Slack, to check a branch. It returns a check verdict as an A2UI

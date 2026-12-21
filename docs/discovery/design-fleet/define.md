@@ -12,9 +12,9 @@ trustworthy than it is.
 
 ## First buyer (H2)
 
-The founder, PM or lead engineer of a 2–50 person product company, with no designer, that builds
-UI with Claude Code, Codex, Cursor or similar. They decide design today by default, and they
-would rather not.
+A solo founder or a team of 2–3 co-founders with no designer, building UI with Claude Code,
+Codex, Cursor or similar. They decide design and GTM themselves, by default. User zero is the
+Systemix founder, running Systemix on itself (round 4).
 
 ## The job (H3)
 
@@ -42,6 +42,13 @@ Three things a buyer can check, which free agents don't give:
 
 Every gate is decided by the founder or PM. The fleet makes every call decidable by a
 non-designer: plain words, one recommendation, the evidence, and the cost of getting it wrong.
+
+## The face of it (H8)
+
+An evidence canvas: one journey, the product's own funnel, with four lenses on it. Those lenses
+are product analytics, the competitor watch, customer feedback and design-system health. Every
+proposal is a decision card pinned to the step it's about. The founder rules there. The first
+canvas is Systemix's own mission control (`vision.md`, interview round 4).
 
 ## Product core (H7)
 

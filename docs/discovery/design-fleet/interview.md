@@ -37,3 +37,23 @@ remote design lead, or the fleet itself for low-risk calls?
 | Who decides at a gate in a team with no designer? | **The founder or PM** | Every gate must be decidable by a non-designer: plain words, a recommendation, the evidence, and what happens if they pick wrong. That becomes a rule for every role. |
 | What does the free audit give? | **A scored report**: a readiness score and the top problems, from their own repo, in minutes | The `check --score` and audit commands are already most of it. The report's job is to make the two paid tiers the obvious next step. |
 | How many teams can be interviewed this month? Is Case A usable publicly? | **None yet** | Recruiting is the first job of Discover. Case A stays internal until its permission is settled: use it as our evidence, not as a public proof story. |
+
+## Round 4 (2026-12-21), after the vision input (`vision.md`)
+
+| Question | Answer | What it means |
+|---|---|---|
+| Which one view should the canvas start as? (journey review, design system with signals, a live funnel, GTM mission control) | **All four, on Systemix's own GTM.** "I want to make Systemix an experiment that tracks and updates itself; I will use the dashboard myself to navigate the project." | The first canvas is Systemix's own mission control. The views are four lenses on one journey, Systemix's own funnel: the landing, install, check, setup, then paid. The founder is user zero. |
+| Who uses the canvas first? | **A solo founder, or a team of 2–3 co-founders** | This sharpens the first buyer: a product team with no designer, at its smallest. The founder fits it himself, so dogfooding is real research. |
+| Where does the canvas live? | **Decide in the spike** | The spike builds the same canvas two ways and compares them. |
+| Which signals first? | **All four**: product analytics, the competitor watch, customer feedback, design-system health | Systemix already has three of the four: PostHog funnel events, the discovery interviews, and the studio's score and rules check on this repo. The competitor watch is new: the market scout role. |
+
+**What this settles.** The first version is not sold yet: it is Systemix running on itself. One
+canvas maps Systemix's own journey, from a visit to a paid setup. On it go:
+
+- the funnel from PostHog;
+- the competitor watch's daily findings;
+- feedback from the discovery interviews;
+- the design system's health from the studio.
+
+Every proposal sits as a decision card on the step it's about, and the founder rules. If it helps
+him run Systemix, it becomes the demo, and then the product for solo founders and teams of 2–3.
