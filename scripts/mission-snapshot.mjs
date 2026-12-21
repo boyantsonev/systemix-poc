@@ -1,9 +1,8 @@
 #!/usr/bin/env node
-// The spike's shared data: Systemix's own journey, four signal lenses and the open decisions,
-// built from what this repo can prove today. Both canvases (the /mission route and the artifact)
-// read the JSON this writes. Anything that is not connected says so; nothing is invented.
-//   node scripts/mission-snapshot.mjs   writes src/lib/mission/snapshot.json and the artifact page
-//                                       docs/discovery/design-fleet/spike/mission.html
+// Systemix's mission control data: its own journey, four signal lenses and the open decisions,
+// built from what this repo can prove today. The /mission canvas reads the JSON this writes, and
+// reruns it after each ruling. Anything that is not connected says so; nothing is invented.
+//   node scripts/mission-snapshot.mjs   writes src/lib/mission/snapshot.json
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -11,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "src/lib/mission/snapshot.json");
-const SPIKE = join(ROOT, "docs/discovery/design-fleet/spike");
+const RULINGS = join(ROOT, "studio/.state/mission-rulings.json");
 const studio = (...args) =>
   JSON.parse(
     execFileSync("node", [join(ROOT, "product-studio/bin/product-studio.js"), ...args, "--json"], {
@@ -77,17 +76,31 @@ const competitors = {
 };
 
 // The open decisions, each pinned to the step it moves. A person rules on every one.
-const goal = readFileSync(join(ROOT, "studio/goals/G-001-landing-type-scale/goal.md"), "utf8");
-const goalStep = /^step:\s*(.+)$/m.exec(goal)?.[1]?.trim();
-const decisions = [
-  {
-    id: "G-001",
-    title: "Rule on G-001's evals",
-    ask: "Approve, rework or drop the six evals for the landing type scale.",
-    evidence: `${byRule.T4 ?? 0} T4 flags on the landing today; goal at ${goalStep}.`,
-    step: "read",
-    link: "https://github.com/boyantsonev/systemix-poc/issues/139",
-  },
+// Gates come from the studio's goals: a ruling there is `loops gate`, recorded in decisions.md.
+// Tasks are the founder's own to-dos; a ruling on one lands in studio/.state/mission-rulings.json.
+const GOAL_STEP = { "G-001": "read" };
+const gates = studio("loops", "status").goals
+  .filter((g) => g.status === "open" && g.waitsOn)
+  .map((g) => ({
+    id: g.id,
+    kind: "gate",
+    title: `${g.id}: ${g.title}`,
+    ask: `Rule on the ${g.step} gate: approve, rework or drop.`,
+    evidence:
+      g.id === "G-001"
+        ? `${byRule.T4 ?? 0} T4 flags on the landing today.`
+        : `Waits on the ${g.waitsOn.role}.`,
+    step: GOAL_STEP[g.id] ?? null,
+    by: g.waitsOn.holder,
+    role: g.waitsOn.role,
+    last: g.lastRuling ?? null,
+    link: g.id === "G-001" ? "https://github.com/boyantsonev/systemix-poc/issues/139" : undefined,
+  }));
+let taskRulings = {};
+try {
+  taskRulings = JSON.parse(readFileSync(RULINGS, "utf8"));
+} catch {}
+const tasks = [
   {
     id: "posthog",
     title: "Connect the site's PostHog",
@@ -116,7 +129,8 @@ const decisions = [
     evidence: "The engine half of the spike waits on this.",
     step: null,
   },
-];
+].map((t) => ({ ...t, kind: "task", ruling: taskRulings[t.id] ?? null }));
+const decisions = [...gates, ...tasks];
 
 const snapshot = {
   version: 1,
@@ -146,7 +160,4 @@ snapshot.a2ui = {
 
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, JSON.stringify(snapshot, null, 2) + "\n");
-const page = readFileSync(join(SPIKE, "mission.template.html"), "utf8");
-// "<" is escaped so no value can close the data script tag.
-writeFileSync(join(SPIKE, "mission.html"), page.replace("/*SNAPSHOT*/", () => JSON.stringify(snapshot).replace(/</g, "\\u003c")));
 console.info(`wrote ${OUT.replace(ROOT + "/", "")}: ${steps.length} steps, ${decisions.length} decisions, score ${health.score}`);

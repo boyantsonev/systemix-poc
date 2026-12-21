@@ -146,10 +146,14 @@
   "decisions": [
     {
       "id": "G-001",
-      "title": "Rule on G-001's evals",
-      "ask": "Approve, rework or drop the six evals for the landing type scale.",
-      "evidence": "43 T4 flags on the landing today; goal at product.evals.",
+      "kind": "gate",
+      "title": "G-001: Every text size on the landing page comes from the type scale",
+      "ask": "Rule on the product.evals gate: approve, rework or drop.",
+      "evidence": "43 T4 flags on the landing today.",
       "step": "read",
+      "by": "Boyan Tsonev",
+      "role": "reviewer",
+      "last": null,
       "link": "https://github.com/boyantsonev/systemix-poc/issues/139"
     },
     {
@@ -157,28 +161,36 @@
       "title": "Connect the site's PostHog",
       "ask": "Give this workspace read access to the getsystemix PostHog project.",
       "evidence": "The analytics lens is empty: no funnel counts on any step.",
-      "step": "visit"
+      "step": "visit",
+      "kind": "task",
+      "ruling": null
     },
     {
       "id": "linkedin",
       "title": "Post the recruiting note",
       "ask": "Publish the LinkedIn draft in outreach.md.",
       "evidence": "0 of 5 interviews; the call line is the only other recruiting path.",
-      "step": "talk"
+      "step": "talk",
+      "kind": "task",
+      "ruling": null
     },
     {
       "id": "case-a",
       "title": "Ask Case A for permission",
       "ask": "Can its numbers be quoted, anonymised, on the page?",
       "evidence": "The page has no proof from a real team yet.",
-      "step": "setup"
+      "step": "setup",
+      "kind": "task",
+      "ruling": null
     },
     {
       "id": "openbot",
       "title": "Confirm the engine",
       "ask": "Is CopilotKit's OpenBot the one you meant?",
       "evidence": "The engine half of the spike waits on this.",
-      "step": null
+      "step": null,
+      "kind": "task",
+      "ruling": null
     }
   ],
   "a2ui": {

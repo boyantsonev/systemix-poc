@@ -21,6 +21,7 @@ const ROUTES: Array<[string, string, () => Promise<Record<string, unknown>>, boo
   ["PUT", "/api/workflows/[id]", () => import("./workflows/[id]/route")],
   ["DELETE", "/api/workflows/[id]", () => import("./workflows/[id]/route"), false],
   ["POST", "/api/workflows/[id]/run", () => import("./workflows/[id]/run/route")],
+  ["POST", "/api/mission", () => import("./mission/route")],
 ];
 
 const prevCwd = process.cwd();

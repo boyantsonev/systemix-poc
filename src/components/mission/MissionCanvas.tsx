@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   ReactFlow,
   Background,
@@ -12,7 +13,7 @@ import {
   type NodeProps,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import type { MissionSnapshot, MissionStep, MissionDecision, Lens } from "@/lib/mission/types";
+import type { MissionSnapshot, MissionStep, MissionDecision, Lens, Ruling } from "@/lib/mission/types";
 
 type StepData = {
   step: MissionStep;
@@ -22,7 +23,9 @@ type StepData = {
   voice: string | null;
   lenses: Record<Lens, boolean>;
 };
-type CardData = { decision: MissionDecision; ruling: string | null; onRule: (id: string, r: string) => void };
+type CardState = { busy?: boolean; error?: string };
+type CardData = { decision: MissionDecision; state: CardState; onRule: (id: string, r: Ruling) => void };
+const RULINGS: Ruling[] = ["approve", "rework", "drop"];
 
 const COL = 280;
 
@@ -65,30 +68,44 @@ function StepNode({ data }: NodeProps<Node<StepData>>) {
 }
 
 function CardNode({ data }: NodeProps<Node<CardData>>) {
-  const { decision: d, ruling, onRule } = data;
+  const { decision: d, state, onRule } = data;
+  const done = d.kind === "task" ? d.ruling : null;
   return (
     <div className="w-60 rounded-md border border-highlight bg-background p-3 text-foreground">
       <Handle type="target" position={Position.Top} className="opacity-0" />
-      <div className="text-xs uppercase tracking-wide text-highlight">Decision · {d.id}</div>
+      <div className="text-xs uppercase tracking-wide text-highlight">
+        {d.kind === "gate" ? "Gate" : "Decision"} · {d.id}
+      </div>
       <div className="mt-1 text-sm font-semibold">{d.title}</div>
       <p className="mt-1 text-xs">{d.ask}</p>
       <p className="mt-1 text-xs text-muted-foreground">{d.evidence}</p>
-      {ruling ? (
-        <div className="mt-2 text-xs text-success">Ruled: {ruling} (local only, not saved)</div>
+      {d.kind === "gate" && (
+        <p className="mt-1 text-xs text-muted-foreground">
+          Rules as {d.by}, the {d.role}.
+          {d.last && ` Last: ${d.last.ruling} at ${d.last.gate} by ${d.last.by}, ${d.last.date}.`}
+        </p>
+      )}
+      {done ? (
+        <div className="mt-2 text-xs text-success">
+          Ruled: {done.ruling}, {done.at.slice(0, 10)}
+        </div>
       ) : (
         <div className="nodrag mt-2 flex gap-1">
-          {["approve", "rework", "drop"].map((r) => (
+          {RULINGS.map((r) => (
             <button
               key={r}
               type="button"
+              disabled={state.busy}
               onClick={() => onRule(d.id, r)}
-              className="rounded border border-border px-2 py-0.5 text-xs hover:bg-muted"
+              className="rounded border border-border px-2 py-0.5 text-xs hover:bg-muted disabled:opacity-50"
             >
               {r}
             </button>
           ))}
         </div>
       )}
+      {state.busy && <div className="mt-1 text-xs text-muted-foreground">Saving…</div>}
+      {state.error && <div className="mt-1 text-xs text-destructive">{state.error}</div>}
       {d.link && (
         <a href={d.link} className="mt-2 block text-xs underline" target="_blank" rel="noreferrer">
           Open the issue
@@ -96,6 +113,20 @@ function CardNode({ data }: NodeProps<Node<CardData>>) {
       )}
     </div>
   );
+}
+
+async function post(body: unknown): Promise<string | null> {
+  try {
+    const res = await fetch("/api/mission", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+    return res.ok && json.ok ? null : (json.error ?? `Refused (${res.status}).`);
+  } catch {
+    return "The local server did not answer.";
+  }
 }
 
 const nodeTypes = { step: StepNode, card: CardNode };
@@ -114,11 +145,24 @@ export function MissionCanvas({ snapshot }: { snapshot: MissionSnapshot }) {
     feedback: true,
     competitors: true,
   });
-  const [rulings, setRulings] = useState<Record<string, string>>({});
+  const router = useRouter();
+  const [cards, setCards] = useState<Record<string, CardState>>({});
+  const [refreshing, setRefreshing] = useState(false);
+  const refresh = async () => {
+    setRefreshing(true);
+    await post({ refresh: true });
+    router.refresh();
+    setRefreshing(false);
+  };
   const { analytics, health, feedback, competitors } = snapshot.lenses;
 
   const flow = useMemo(() => {
-    const onRule = (id: string, r: string) => setRulings((s) => ({ ...s, [id]: r }));
+    const onRule = async (id: string, ruling: Ruling) => {
+      setCards((s) => ({ ...s, [id]: { busy: true } }));
+      const error = await post({ id, ruling });
+      setCards((s) => ({ ...s, [id]: error ? { error } : {} }));
+      if (!error) router.refresh();
+    };
     const landing = `${health.score}/100 · ${health.landing.flags} flags`;
     const nodes: Node[] = snapshot.steps.map((step, i) => ({
       id: `step-${step.id}`,
@@ -146,7 +190,7 @@ export function MissionCanvas({ snapshot }: { snapshot: MissionSnapshot }) {
         id: `card-${d.id}`,
         type: "card",
         position: { x: col * COL, y: 160 + row * 210 },
-        data: { decision: d, ruling: rulings[d.id] ?? null, onRule } satisfies CardData,
+        data: { decision: d, state: cards[d.id] ?? {}, onRule } satisfies CardData,
       });
       if (d.step)
         edges.push({
@@ -158,15 +202,23 @@ export function MissionCanvas({ snapshot }: { snapshot: MissionSnapshot }) {
         });
     });
     return { nodes, edges };
-  }, [snapshot, analytics, health, feedback, competitors, lenses, rulings]);
+  }, [snapshot, analytics, health, feedback, competitors, lenses, cards, router]);
 
   return (
     <div className="flex h-dvh flex-col bg-background text-foreground">
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-border px-4 py-3">
         <div>
           <div className="text-sm font-semibold">{snapshot.product} mission control</div>
-          <div className="text-xs text-muted-foreground">Spike · snapshot {snapshot.generated}</div>
+          <div className="text-xs text-muted-foreground">Snapshot {snapshot.generated} · local only</div>
         </div>
+        <button
+          type="button"
+          onClick={refresh}
+          disabled={refreshing}
+          className="rounded border border-border px-2 py-1 text-xs hover:bg-muted disabled:opacity-50"
+        >
+          {refreshing ? "Refreshing…" : "Refresh"}
+        </button>
         {(Object.keys(LENS_LABEL) as Lens[]).map((l) => (
           <label key={l} className="flex items-center gap-1 text-xs">
             <input

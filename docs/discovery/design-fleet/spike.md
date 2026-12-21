@@ -14,9 +14,9 @@ The engine half (OpenBot, Cedar, the studio as an MCP server) is part 2 and has 
 - **A · in the app**: `/mission`, a React Flow canvas (`src/components/mission/MissionCanvas.tsx`)
   using the site's tokens. It is noindex and in `robots.ts`'s disallow list. Nothing links to it.
 - **B · an artifact**: `spike/mission.html`, built from `spike/mission.template.html` by the same
-  script. It is a private artifact: https://claude.ai/artifact/JGrMSweBtYJ5ogYtBu4z8f
-- Both have lens toggles and approve / rework / drop on each card. A ruling is not saved
-  anywhere real in either one.
+  script at the time. It is a private artifact: https://claude.ai/artifact/JGrMSweBtYJ5ogYtBu4z8f
+- Both have lens toggles and approve / rework / drop on each card. During the comparison, neither
+  one saved a ruling anywhere real.
 
 ## What the data really says (no numbers were invented)
 
@@ -42,26 +42,31 @@ here, so "Connect the site's PostHog" became a decision card at the top of the j
 | Cost to change | A PR, CI and a deploy | One script run and one publish |
 | Fits the A2UI path | Yes: the nodes are already component + data | Only as a renderer of the same JSON |
 
-## Recommendation (the founder rules)
+## Recommendation and decision
 
-For a solo founder or a team of 2–3, **make the artifact the daily home first**. It is private,
-it works on a phone, and it needs no auth or deploy. Then:
+I recommended the artifact as the daily home. **On 2026-12-21 the founder chose the app canvas
+instead.** What changed in the app so it can be the home:
 
-1. Let rulings persist through the artifact's db capability, and have a scheduled run read them
-   back into `studio/` as gate outcomes. This is the HITL loop.
-2. Keep the React Flow route for what needs a real canvas: reviewing a prototype's flow or a
-   journey with many screens. Put it behind auth before any deploy. Today it shows internal
-   decisions (the Case A permission, for one) to anyone who finds the URL.
-3. Connect the site's PostHog project before anything else, because the analytics lens drives
-   most cards.
+- **Rulings are real.** The approve / rework / drop buttons post to `/api/mission`:
+  - On a studio gate (G-001 today) they run `loops gate`, so the ruling lands in the goal's
+    `decisions.md` and the goal moves on. The card says whose ruling it records (the holder of
+    the role the gate waits on), and the studio CLI still refuses a wrong step or name.
+  - On a to-do card they go to `studio/.state/mission-rulings.json` (not committed).
+  - Gate cards now come from `loops status`, so a new goal's gate shows up without code changes.
+- **Local only.** `/api/mission` answers only same-origin requests on localhost (the shared
+  `rejectNonLocal` guard, now in `local-routes.test.ts`). `/mission` answers 404 on a deployed
+  site, because it shows internal decisions. Using it from a phone or with co-founders needs auth
+  first. That is the main thing this choice gives up against the artifact.
+- **Fresh data.** The page reads the snapshot on each request; Refresh reruns the script.
+- The artifact page (`spike/mission.html`) stays as the spike record and is no longer rebuilt.
+
+Still first: connect the site's PostHog project, because the analytics lens drives most cards.
 
 ## Found on the way
 
 - **The studio score improves when clean files are added.** Drift is counted per 100 UI files,
   so the two new spike files moved drift from 19 to 21 with no change in real drift (17 critical
   either way). That's a scoring flaw worth a rules row, or a change to count drift per line.
-- The artifact needs a template plus a build step to stay in sync with the repo. The app route
-  reads the JSON directly.
 
 ## Not tested yet
 
@@ -73,6 +78,6 @@ it works on a phone, and it needs no auth or deploy. Then:
 ## Rerun it
 
 ```
-node scripts/mission-snapshot.mjs     # rewrites snapshot.json and spike/mission.html
-npx next dev -p 3001                  # then open localhost:3001/mission
+npm run dev                           # then open localhost:3001/mission
+node scripts/mission-snapshot.mjs     # or Refresh on the page
 ```

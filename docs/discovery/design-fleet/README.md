@@ -32,5 +32,5 @@ he named: where is the value when everyone has an agent and every tool has one?
 - [ ] Buyer interviews (0 of 5)
 - [x] Architecture option: OpenBot + A2UI + MCP (`architecture.md`), to spike
 - [x] Vision input: the evidence canvas (`vision.md`)
-- [x] Spike part 1: mission control built two ways, app route vs artifact (`spike.md`)
+- [x] Spike part 1: mission control built two ways; the founder chose the app canvas (`spike.md`)
 - [ ] Spike part 2: the engine (OpenBot, Cedar, the studio as an MCP server)
