@@ -1,0 +1,121 @@
+<title>Systemix mission control</title>
+<meta name="claude:search" content="A mission-control page for one product's own journey, from a visit to a paid customer. Each step carries signals from four lenses: product analytics, design-system health, customer feedback and competitor watch. Decision cards are pinned to the step they move, with approve, rework and drop buttons. It resembles a funnel board or a customer-journey map with a dashboard band on top.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ECE3CB,#16100A);--ink:light-dark(#332815,#EFE5D3);--card:light-dark(#F4ECD6,#1E1710);
+--mute:light-dark(#7A6A48,#B39B6E);--line:light-dark(#CFC0A0,#3A2A12);--acc:light-dark(#A8511A,#FF9E3D);
+--hi:light-dark(#B07A16,#FFC24D);--warn:light-dark(#8A5A00,#FFD84D);--ok:light-dark(#5D6626,#B7C46A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;margin:0;line-height:1.05}
+h1{font-size:clamp(32px,4.5vw,48px)}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top p{color:var(--mute);margin:.5rem 0 0;max-width:70ch;font-size:14px}
+.lenses{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.lenses button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:6px;cursor:pointer}
+.lenses button[aria-pressed=true]{border-color:var(--acc);color:var(--ink);background:var(--card)}
+button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.sum div{background:var(--bg);padding:14px max(16px,2vw);font-size:13px;color:var(--mute)}
+.sum b{display:block;color:var(--ink);font-family:"Chakra Petch",sans-serif;font-size:20px;margin:2px 0 4px}
+.sum .off b{color:var(--warn)}
+.journey{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;align-items:start}
+.step{position:relative}
+.node{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:13px}
+.node .ev{color:var(--mute);font-size:13px}
+.node h3{font-size:18px;margin:4px 0 8px}
+.node .row{display:grid;border-top:1px dashed var(--line);padding-top:6px;margin-top:6px}
+.node .row span:first-child{color:var(--mute)}
+.warn{color:var(--warn)}
+.rivals{margin:6px 0 0;padding:0;list-style:none;color:var(--mute)}
+.arrow{position:absolute;right:-14px;top:28px;width:14px;height:1px;background:var(--acc)}
+.pin{width:1px;height:18px;margin-left:20px;border-left:1px dashed var(--hi)}
+.card{border:1px solid var(--hi);border-radius:8px;padding:12px;font-size:13px;background:var(--bg);margin-bottom:10px}
+.card h3{font-size:16px;margin:2px 0 6px}
+.card .k{color:var(--hi);font-size:13px}
+.card .ev{color:var(--mute);margin:6px 0 0}
+.card .acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.card .acts button{font:inherit;font-size:13px;min-height:44px;flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+.card .ruled{color:var(--ok);margin-top:10px}
+.card a{color:var(--ink)}
+.loose h2{font-size:22px;margin-bottom:10px}
+.loose .card{max-width:360px}
+.foot{color:var(--mute);font-size:13px}
+@media(max-width:900px){.journey{grid-template-columns:minmax(0,1fr)}.arrow{right:auto;left:20px;top:auto;bottom:-14px;width:1px;height:14px}}
+</style>
+
+<section class="band top">
+  <h1>Systemix mission control</h1>
+  <p id="lede">The product's own journey, with every open decision pinned to the step it moves.</p>
+  <div class="lenses" id="lenses"></div>
+</section>
+<div class="sum" id="sum"></div>
+<section class="band"><div class="journey" id="journey"></div></section>
+<section class="band loose" id="loose"></section>
+<section class="band foot" id="foot"></section>
+
+<script id="data" type="application/json">{"version":1,"generated":"2026-12-21","product":"Systemix","steps":[{"id":"visit","label":"Visit","event":"$pageview","page":"/"},{"id":"read","label":"Read the page","event":"section_viewed","page":"/"},{"id":"install","label":"Install the plugin","event":"install_command_copied","page":"/#install"},{"id":"talk","label":"Ask for a call","event":"discovery_call_requested","page":"/#talk"},{"id":"setup","label":"Ask for setup","event":"setup_requested","page":"/#pricing"},{"id":"paid","label":"Pay","event":null,"page":null}],"lenses":{"analytics":{"status":"not connected","why":"The PostHog project this session can read has none of the site's events. Connect the getsystemix project to fill the counts.","counts":{"visit":null,"read":null,"install":null,"talk":null,"setup":null,"paid":null}},"health":{"status":"live","score":52,"band":"forming","dimensions":[{"id":"tokens","name":"Token source","score":45},{"id":"rules","name":"Codified rules","score":95},{"id":"drift","name":"Drift control","score":13},{"id":"components","name":"Component reuse","score":88},{"id":"rationale","name":"Captured rationale","score":10},{"id":"accessibility","name":"Accessibility","score":50}],"landing":{"result":"pass with flags","blocks":0,"flags":43,"byRule":{"T4":43}}},"feedback":{"status":"empty","interviews":{"done":0,"target":5},"why":"No interviews yet. Recruiting starts with the landing's call line and the LinkedIn post."},"competitors":{"status":"seeded","source":"docs/discovery/design-fleet/desk-research.md (desk research, 2026-12-18)","items":[{"name":"LangChain Content Studio","date":"2026-10-27","note":"Open-source Slack design agent, 35 skills, a brand pack.","step":"visit"},{"name":"Claude Design","date":"2026-04-17","note":"Included in paid Claude plans.","step":"visit"},{"name":"Adobe Creative Agent + Creative Cloud MCP","date":"2026-11-10","note":"Other agents can drive Adobe's apps.","step":"install"},{"name":"Magic Patterns","date":"2026-03-01","note":"Agent mode, design systems, MCP, GitHub sync.","step":"install"},{"name":"Listen Labs","date":"2026-01","note":"$69M Series B for AI user research; pricing not published.","step":"talk"}]}},"decisions":[{"id":"G-001","title":"Rule on G-001's evals","ask":"Approve, rework or drop the six evals for the landing type scale.","evidence":"43 T4 flags on the landing today; goal at product.evals.","step":"read","link":"https://github.com/boyantsonev/systemix-poc/issues/139"},{"id":"posthog","title":"Connect the site's PostHog","ask":"Give this workspace read access to the getsystemix PostHog project.","evidence":"The analytics lens is empty: no funnel counts on any step.","step":"visit"},{"id":"linkedin","title":"Post the recruiting note","ask":"Publish the LinkedIn draft in outreach.md.","evidence":"0 of 5 interviews; the call line is the only other recruiting path.","step":"talk"},{"id":"case-a","title":"Ask Case A for permission","ask":"Can its numbers be quoted, anonymised, on the page?","evidence":"The page has no proof from a real team yet.","step":"setup"},{"id":"openbot","title":"Confirm the engine","ask":"Is CopilotKit's OpenBot the one you meant?","evidence":"The engine half of the spike waits on this.","step":null}],"a2ui":{"surfaceId":"mission","catalog":"systemix.mission/v0","components":[{"id":"step-visit","component":"JourneyStep","order":0,"data":"/steps/0"},{"id":"step-read","component":"JourneyStep","order":1,"data":"/steps/1"},{"id":"step-install","component":"JourneyStep","order":2,"data":"/steps/2"},{"id":"step-talk","component":"JourneyStep","order":3,"data":"/steps/3"},{"id":"step-setup","component":"JourneyStep","order":4,"data":"/steps/4"},{"id":"step-paid","component":"JourneyStep","order":5,"data":"/steps/5"},{"id":"card-G-001","component":"DecisionCard","anchor":"step-read","data":"/decisions/0","actions":["approve","rework","drop"]},{"id":"card-posthog","component":"DecisionCard","anchor":"step-visit","data":"/decisions/1","actions":["approve","rework","drop"]},{"id":"card-linkedin","component":"DecisionCard","anchor":"step-talk","data":"/decisions/2","actions":["approve","rework","drop"]},{"id":"card-case-a","component":"DecisionCard","anchor":"step-setup","data":"/decisions/3","actions":["approve","rework","drop"]},{"id":"card-openbot","component":"DecisionCard","anchor":null,"data":"/decisions/4","actions":["approve","rework","drop"]}]}}</script>
+<script>
+{
+const S = JSON.parse(document.getElementById('data').textContent);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L = S.lenses;
+const names = {analytics:'Product analytics',health:'Design-system health',feedback:'Customer feedback',competitors:'Competitor watch'};
+const on = {analytics:true,health:true,feedback:true,competitors:true};
+let rulings = {};
+try { rulings = JSON.parse(localStorage.getItem('mission-rulings') || '{}'); } catch {}
+const save = () => { try { localStorage.setItem('mission-rulings', JSON.stringify(rulings)); } catch {} };
+
+document.getElementById('sum').innerHTML = [
+  ['analytics', L.analytics.status, L.analytics.why, L.analytics.status !== 'live'],
+  ['health', `${L.health.score}/100 ${L.health.band}`, L.health.dimensions.map(d => `${d.id} ${d.score}`).join(' · ')],
+  ['feedback', `${L.feedback.interviews.done} of ${L.feedback.interviews.target} interviews`, L.feedback.why],
+  ['competitors', L.competitors.status, L.competitors.source],
+].map(([k, b, t, off]) => `<div class="${off ? 'off' : ''}">${esc(names[k])}<b>${esc(b)}</b>${esc(t)}</div>`).join('');
+
+const card = d => {
+  const r = rulings[d.id];
+  return `<div class="card"><div class="k">Decision · ${esc(d.id)}</div><h3>${esc(d.title)}</h3><div>${esc(d.ask)}</div><p class="ev">${esc(d.evidence)}</p>`
+    + (r ? `<div class="ruled">Ruled: ${esc(r)} · in this browser only <button data-undo="${esc(d.id)}" style="font:inherit;background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;min-height:44px">undo</button></div>`
+         : `<div class="acts">${['approve','rework','drop'].map(a => `<button data-id="${esc(d.id)}" data-r="${a}">${a}</button>`).join('')}</div>`)
+    + (d.link ? `<p class="ev"><a href="${esc(d.link)}">Open the issue</a></p>` : '') + `</div>`;
+};
+
+function render() {
+  document.getElementById('lenses').innerHTML = Object.keys(names)
+    .map(k => `<button id="lens-${k}" data-lens="${k}" aria-pressed="${on[k]}">${esc(names[k])}</button>`).join('');
+  const health = `${L.health.score}/100 · ${L.health.landing.flags} flags`;
+  document.getElementById('journey').innerHTML = S.steps.map((s, i) => {
+    const rows = [];
+    if (on.analytics) { const n = L.analytics.counts[s.id]; rows.push(['Analytics', n == null ? '<span class="warn">not connected</span>' : esc(n)]); }
+    if (on.health && s.page) rows.push(['Design system', esc(health)]);
+    if (on.feedback && s.id === 'talk') rows.push(['Feedback', esc(`${L.feedback.interviews.done} of ${L.feedback.interviews.target}`)]);
+    const rivals = on.competitors ? L.competitors.items.filter(c => c.step === s.id) : [];
+    const cards = S.decisions.filter(d => d.step === s.id);
+    return `<div class="step"><div class="node"><div class="ev">${esc(s.event || 'no event yet')}</div><h3>${esc(s.label)}</h3>`
+      + rows.map(([a, b]) => `<div class="row"><span>${a}</span><span>${b}</span></div>`).join('')
+      + (rivals.length ? `<ul class="rivals">${rivals.map(c => `<li title="${esc(c.note)}">↗ ${esc(c.name)} · ${esc(c.date)}</li>`).join('')}</ul>` : '')
+      + `</div>${i < S.steps.length - 1 ? '<div class="arrow"></div>' : ''}`
+      + (cards.length ? '<div class="pin"></div>' + cards.map(card).join('') : '') + `</div>`;
+  }).join('');
+  const loose = S.decisions.filter(d => !d.step);
+  document.getElementById('loose').innerHTML = loose.length ? `<h2>Not on a step yet</h2>${loose.map(card).join('')}` : '';
+  document.getElementById('foot').textContent =
+    `Snapshot ${S.generated}, from scripts/mission-snapshot.mjs in the repo. Rulings here stay in this browser; a person still rules on the real gate.`;
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.lens) on[b.dataset.lens] = !on[b.dataset.lens];
+  else if (b.dataset.r) { rulings[b.dataset.id] = b.dataset.r; save(); }
+  else if (b.dataset.undo) { delete rulings[b.dataset.undo]; save(); }
+  else return;
+  render();
+});
+render();
+}
+</script>

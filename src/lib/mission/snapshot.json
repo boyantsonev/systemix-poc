@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "generated": "2026-12-21",
+  "product": "Systemix",
+  "steps": [
+    {
+      "id": "visit",
+      "label": "Visit",
+      "event": "$pageview",
+      "page": "/"
+    },
+    {
+      "id": "read",
+      "label": "Read the page",
+      "event": "section_viewed",
+      "page": "/"
+    },
+    {
+      "id": "install",
+      "label": "Install the plugin",
+      "event": "install_command_copied",
+      "page": "/#install"
+    },
+    {
+      "id": "talk",
+      "label": "Ask for a call",
+      "event": "discovery_call_requested",
+      "page": "/#talk"
+    },
+    {
+      "id": "setup",
+      "label": "Ask for setup",
+      "event": "setup_requested",
+      "page": "/#pricing"
+    },
+    {
+      "id": "paid",
+      "label": "Pay",
+      "event": null,
+      "page": null
+    }
+  ],
+  "lenses": {
+    "analytics": {
+      "status": "not connected",
+      "why": "The PostHog project this session can read has none of the site's events. Connect the getsystemix project to fill the counts.",
+      "counts": {
+        "visit": null,
+        "read": null,
+        "install": null,
+        "talk": null,
+        "setup": null,
+        "paid": null
+      }
+    },
+    "health": {
+      "status": "live",
+      "score": 52,
+      "band": "forming",
+      "dimensions": [
+        {
+          "id": "tokens",
+          "name": "Token source",
+          "score": 45
+        },
+        {
+          "id": "rules",
+          "name": "Codified rules",
+          "score": 95
+        },
+        {
+          "id": "drift",
+          "name": "Drift control",
+          "score": 13
+        },
+        {
+          "id": "components",
+          "name": "Component reuse",
+          "score": 88
+        },
+        {
+          "id": "rationale",
+          "name": "Captured rationale",
+          "score": 10
+        },
+        {
+          "id": "accessibility",
+          "name": "Accessibility",
+          "score": 50
+        }
+      ],
+      "landing": {
+        "result": "pass with flags",
+        "blocks": 0,
+        "flags": 43,
+        "byRule": {
+          "T4": 43
+        }
+      }
+    },
+    "feedback": {
+      "status": "empty",
+      "interviews": {
+        "done": 0,
+        "target": 5
+      },
+      "why": "No interviews yet. Recruiting starts with the landing's call line and the LinkedIn post."
+    },
+    "competitors": {
+      "status": "seeded",
+      "source": "docs/discovery/design-fleet/desk-research.md (desk research, 2026-12-18)",
+      "items": [
+        {
+          "name": "LangChain Content Studio",
+          "date": "2026-10-27",
+          "note": "Open-source Slack design agent, 35 skills, a brand pack.",
+          "step": "visit"
+        },
+        {
+          "name": "Claude Design",
+          "date": "2026-04-17",
+          "note": "Included in paid Claude plans.",
+          "step": "visit"
+        },
+        {
+          "name": "Adobe Creative Agent + Creative Cloud MCP",
+          "date": "2026-11-10",
+          "note": "Other agents can drive Adobe's apps.",
+          "step": "install"
+        },
+        {
+          "name": "Magic Patterns",
+          "date": "2026-03-01",
+          "note": "Agent mode, design systems, MCP, GitHub sync.",
+          "step": "install"
+        },
+        {
+          "name": "Listen Labs",
+          "date": "2026-01",
+          "note": "$69M Series B for AI user research; pricing not published.",
+          "step": "talk"
+        }
+      ]
+    }
+  },
+  "decisions": [
+    {
+      "id": "G-001",
+      "title": "Rule on G-001's evals",
+      "ask": "Approve, rework or drop the six evals for the landing type scale.",
+      "evidence": "43 T4 flags on the landing today; goal at product.evals.",
+      "step": "read",
+      "link": "https://github.com/boyantsonev/systemix-poc/issues/139"
+    },
+    {
+      "id": "posthog",
+      "title": "Connect the site's PostHog",
+      "ask": "Give this workspace read access to the getsystemix PostHog project.",
+      "evidence": "The analytics lens is empty: no funnel counts on any step.",
+      "step": "visit"
+    },
+    {
+      "id": "linkedin",
+      "title": "Post the recruiting note",
+      "ask": "Publish the LinkedIn draft in outreach.md.",
+      "evidence": "0 of 5 interviews; the call line is the only other recruiting path.",
+      "step": "talk"
+    },
+    {
+      "id": "case-a",
+      "title": "Ask Case A for permission",
+      "ask": "Can its numbers be quoted, anonymised, on the page?",
+      "evidence": "The page has no proof from a real team yet.",
+      "step": "setup"
+    },
+    {
+      "id": "openbot",
+      "title": "Confirm the engine",
+      "ask": "Is CopilotKit's OpenBot the one you meant?",
+      "evidence": "The engine half of the spike waits on this.",
+      "step": null
+    }
+  ],
+  "a2ui": {
+    "surfaceId": "mission",
+    "catalog": "systemix.mission/v0",
+    "components": [
+      {
+        "id": "step-visit",
+        "component": "JourneyStep",
+        "order": 0,
+        "data": "/steps/0"
+      },
+      {
+        "id": "step-read",
+        "component": "JourneyStep",
+        "order": 1,
+        "data": "/steps/1"
+      },
+      {
+        "id": "step-install",
+        "component": "JourneyStep",
+        "order": 2,
+        "data": "/steps/2"
+      },
+      {
+        "id": "step-talk",
+        "component": "JourneyStep",
+        "order": 3,
+        "data": "/steps/3"
+      },
+      {
+        "id": "step-setup",
+        "component": "JourneyStep",
+        "order": 4,
+        "data": "/steps/4"
+      },
+      {
+        "id": "step-paid",
+        "component": "JourneyStep",
+        "order": 5,
+        "data": "/steps/5"
+      },
+      {
+        "id": "card-G-001",
+        "component": "DecisionCard",
+        "anchor": "step-read",
+        "data": "/decisions/0",
+        "actions": [
+          "approve",
+          "rework",
+          "drop"
+        ]
+      },
+      {
+        "id": "card-posthog",
+        "component": "DecisionCard",
+        "anchor": "step-visit",
+        "data": "/decisions/1",
+        "actions": [
+          "approve",
+          "rework",
+          "drop"
+        ]
+      },
+      {
+        "id": "card-linkedin",
+        "component": "DecisionCard",
+        "anchor": "step-talk",
+        "data": "/decisions/2",
+        "actions": [
+          "approve",
+          "rework",
+          "drop"
+        ]
+      },
+      {
+        "id": "card-case-a",
+        "component": "DecisionCard",
+        "anchor": "step-setup",
+        "data": "/decisions/3",
+        "actions": [
+          "approve",
+          "rework",
+          "drop"
+        ]
+      },
+      {
+        "id": "card-openbot",
+        "component": "DecisionCard",
+        "anchor": null,
+        "data": "/decisions/4",
+        "actions": [
+          "approve",
+          "rework",
+          "drop"
+        ]
+      }
+    ]
+  }
+}

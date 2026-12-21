@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/config", "/contract", "/design", "/skills"],
+      disallow: ["/api/", "/config", "/contract", "/design", "/skills", "/mission"],
     },
     sitemap: "https://getsystemix.vercel.app/sitemap.xml",
   };
