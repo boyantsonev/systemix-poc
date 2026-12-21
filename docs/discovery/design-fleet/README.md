@@ -31,3 +31,4 @@ he named: where is the value when everyone has an agent and every tool has one?
 - [ ] Recruiting: landing line, LinkedIn post, communities (none reached yet)
 - [ ] Buyer interviews (0 of 5)
 - [x] Architecture option: OpenBot + A2UI + MCP (`architecture.md`), to spike
+- [x] Vision input: the evidence canvas (`vision.md`)
