@@ -75,6 +75,8 @@ a vertical is both an agent and a shelf of workflows.
 | **Engineering** | Code that ships the decisions | Build from an agreed design · Review a PR · Tests and CI · Release | You merge | Merge its own PR |
 | **Orchestrator** | The loop across all verticals | Status · Next step · Route work to a vertical · Prepare the gate brief | It never rules; it stops at every gate | Skip a gate |
 
+Whiteboard of the loop (private to the founder until shared): https://claude.ai/artifact/8JC4fcVPmYuVc1Z1beW3ET
+
 How they connect: Research feeds Product and Growth; Product builds on System; Engineering ships
 what Product and Growth agreed; Growth measures it; GTM tells people; every decision is written
 back to System. The orchestrator keeps the order and asks the right person.
