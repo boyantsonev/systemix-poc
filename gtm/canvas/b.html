@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Marketplace · canvas first</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* layout: the fleet drawn live as the hero, a ranked list of workflows by what their runs did */
+:root{--bg:#0e0f10;--card:#16181a;--fg:#ededeb;--muted:#8b8d8f;--line:#26292c;--accent:#f2b544;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0}body{width:1280px;height:960px;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;overflow:hidden;display:grid;grid-template-columns:220px 1fr;grid-template-rows:56px 1fr}
+header{grid-column:1/3;display:flex;align-items:center;gap:20px;padding:0 24px;border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:16px;letter-spacing:-.02em}.logo b{color:var(--accent)}
+.cmd{flex:0 0 420px;margin-left:24px;display:flex;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--muted);background:var(--card)}
+.kbd{font:12px var(--mono)}.sp{flex:1}
+.btn{font:500 13px var(--sans);border-radius:8px;padding:8px 14px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.btn.pri{background:var(--accent);color:#141006;border-color:var(--accent)}
+aside{border-right:1px solid var(--line);padding:20px 16px;display:flex;flex-direction:column;gap:4px}
+aside h4{margin:12px 8px 6px;font:500 11px var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+aside a{padding:7px 8px;border-radius:6px;color:var(--muted);text-decoration:none;display:flex;justify-content:space-between}
+aside a.on{background:var(--card);color:var(--fg)}aside a small{font:11px var(--mono)}
+main{padding:24px 32px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.stage{position:relative;height:430px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(circle at 1px 1px,#25282b 1px,transparent 0) 0 0/22px 22px,var(--card);overflow:hidden}
+.stage .cap{position:absolute;left:24px;top:22px;display:flex;flex-direction:column;gap:8px;max-width:420px}
+h1{margin:0;font-size:34px;line-height:1.08;letter-spacing:-.03em;font-weight:600;text-wrap:balance}
+.cap p{margin:0;color:var(--muted);font-size:15px;line-height:1.45}
+.node{position:absolute;background:#1c1f22;border:1px solid #33373b;border-radius:10px;padding:10px 12px;width:168px;display:flex;flex-direction:column;gap:4px}
+.node .r{font:11px var(--mono);color:var(--muted)}.node .n{font-weight:600;font-size:13px}
+.gate{border-color:var(--accent);box-shadow:0 0 0 3px rgba(242,181,68,.14)}.gate .r{color:var(--accent)}
+svg.edges{position:absolute;inset:0}
+.bar{display:flex;justify-content:space-between;align-items:baseline}
+.bar h2{margin:0;font-size:18px;letter-spacing:-.01em}.bar span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}
+th{font:500 11px var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);text-align:left;padding:0 12px 8px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.m{font:12px var(--mono);color:var(--muted)}td .t{font-weight:600}td .d{color:var(--muted);font-size:12.5px}
+.pill{font:500 11px var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 8px;color:var(--muted)}
+.pill.g{color:var(--accent);border-color:rgba(242,181,68,.4)}
+</style></head><body>
+<header><div class="logo">Systemix<b>.</b></div><div class="cmd" data-key="search"><span>Find a workflow for a job…</span><span class="kbd">⌘K</span></div><div class="sp"></div><button class="btn">Publish a workflow</button><button class="btn pri" data-key="connect">Connect your agent</button></header>
+<aside data-key="rail"><h4>Jobs</h4><a class="on" href="#">All workflows</a><a href="#">Keep a design system</a><a href="#">Review UI</a><a href="#">Run an experiment</a><a href="#">Launch and GTM</a><a href="#">Talk to users</a>
+<h4>The fleet</h4><a href="#">Steward</a><a href="#">Reviewer</a><a href="#">Prototyper</a><a href="#">Writer + researcher</a><a href="#">GTM analyst</a><a href="#">Experimenter</a>
+<h4>People</h4><a href="#">Showcase</a><a href="#">Authors</a></aside>
+<main>
+<section class="stage" data-key="fleet">
+<div class="cap"><h1>A product team's process, as a fleet your agent runs.</h1><p>Six roles, one loop. Every step is a workflow you can install alone. The amber steps wait on you.</p></div>
+<svg class="edges" width="1012" height="430" viewBox="0 0 1012 430" fill="none" stroke="#3a3e43" stroke-width="1.5">
+<path d="M560 70 C640 70 660 70 720 70"/><path d="M888 92 C930 140 930 190 888 220"/><path d="M720 242 C660 242 640 242 560 242"/><path d="M392 264 C330 300 330 340 392 360"/><path d="M560 360 C640 360 660 340 720 330"/><path d="M804 308 C804 200 700 120 644 92" stroke-dasharray="4 4"/>
+</svg>
+<div class="node" style="left:392px;top:48px"><span class="r">steward</span><span class="n">Frame the goal</span></div>
+<div class="node" style="left:720px;top:48px"><span class="r">prototyper</span><span class="n">Build two variants</span></div>
+<div class="node" style="left:720px;top:220px"><span class="r">reviewer</span><span class="n">Check against rules</span></div>
+<div class="node gate" style="left:392px;top:220px" data-key="gate"><span class="r">gate · you</span><span class="n">Approve, rework, drop</span></div>
+<div class="node" style="left:392px;top:338px"><span class="r">experimenter</span><span class="n">Measure in PostHog</span></div>
+<div class="node gate" style="left:720px;top:308px"><span class="r">gate · you</span><span class="n">Decide, keep the lesson</span></div>
+</section>
+<div class="bar"><h2>Ranked by what their runs did</h2><span>Opt-in, anonymised results. Never likes.</span></div>
+<table data-key="ranked"><thead><tr><th>Workflow</th><th>Role</th><th>Gates</th><th>Cost a run</th><th>Result</th></tr></thead><tbody>
+<tr><td><div class="t">UI reviewer</div><div class="d">A verdict card on every UI change</div></td><td><span class="pill">reviewer</span></td><td><span class="pill g">1</span></td><td class="m">$0.08</td><td class="m">verdict + fixes</td></tr>
+<tr><td><div class="t">Design audit</div><div class="d">Drift, duplicates and a score</div></td><td><span class="pill">steward</span></td><td><span class="pill g">1</span></td><td class="m">free, local</td><td class="m">score 0–100</td></tr>
+<tr><td><div class="t">Pricing test</div><div class="d">Two variants, measured, decided</div></td><td><span class="pill">experimenter</span></td><td><span class="pill g">2</span></td><td class="m">[cost]</td><td class="m">a learning</td></tr>
+</tbody></table>
+</main></body></html>

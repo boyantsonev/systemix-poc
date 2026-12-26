@@ -40,3 +40,16 @@ the plugin docs and `/mission` follow is a founder call.
 2. A workflow page: canvas, docs, runs, "Connect your agent".
 3. An author profile: their workflows and showcased results.
 4. "Connect your agent": the one-command and copy-prompt modal.
+
+## First drawing (2026-12-26)
+
+Two directions for the marketplace home on a 21st canvas:
+https://21st.dev/a/2cd48f1b-ce3a-45ef-8891-8be8a7b45f0e (board sources in `canvas/`;
+the live boards also carry later fixes).
+
+- **A · Search first** (recommended for launch): light, search by job, a grid of workflow cards,
+  each drawn as its loop with the gate in the accent.
+- **B · Canvas first**: dark, the fleet drawn as the hero, workflows ranked by what their runs did.
+  A good page for `/fleet`.
+
+Only the UI reviewer's cost ($0.08 a run) is measured; every other number is a placeholder.
