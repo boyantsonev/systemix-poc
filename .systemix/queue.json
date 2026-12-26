@@ -198,6 +198,79 @@
       "summary": "Closed by the founder on 2026-10-31 before any evidence was pulled: the positioning changed to the elevator pitch (DSC-19) and the hero moves to the plugin-first, three-pillar version (goal G-002).",
       "status": "pending",
       "requestedAt": "2026-10-31T13:16:35.434Z"
+    },
+    {
+      "id": "engagement-landing-1798293340609",
+      "type": "engagement-snapshot",
+      "recordPath": "contract/engagement/landing.mdx",
+      "surface": "landing",
+      "hypothesis": "Landing engagement — 50 visitors, 0 installs",
+      "metric": "install conversion",
+      "baselineRate": 0,
+      "variantRate": null,
+      "sessions": 50,
+      "confidenceLevel": 0.2,
+      "context": "Over 30d: 50 unique visitors, 61 pageviews, 0 ran the install command (0% conversion). CTAs — hero 0, nav 0. Top sections: hero, roles, commands.",
+      "proposal": "keep-collecting (sample below 100 visitors)",
+      "_posthogData": {
+        "surface": "landing",
+        "period_days": 30,
+        "fetched_at": "2026-12-26",
+        "unique_visitors": 50,
+        "pageviews": 61,
+        "install_copies": 0,
+        "install_persons": 0,
+        "install_conversion": 0,
+        "cta_clicks": {
+          "hero": 0,
+          "nav": 0
+        },
+        "sections": [
+          {
+            "section": "hero",
+            "views": 7
+          },
+          {
+            "section": "roles",
+            "views": 7
+          },
+          {
+            "section": "commands",
+            "views": 6
+          },
+          {
+            "section": "loop",
+            "views": 5
+          },
+          {
+            "section": "improves",
+            "views": 5
+          },
+          {
+            "section": "rules",
+            "views": 5
+          },
+          {
+            "section": "how-it-works",
+            "views": 5
+          },
+          {
+            "section": "pricing",
+            "views": 4
+          },
+          {
+            "section": "faq",
+            "views": 4
+          },
+          {
+            "section": "bottom-cta",
+            "views": 3
+          }
+        ],
+        "source": "live"
+      },
+      "requestedAt": "2026-12-26T13:55:40.609Z",
+      "status": "pending"
     }
   ]
 }
