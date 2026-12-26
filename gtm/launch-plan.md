@@ -45,13 +45,13 @@ repo runs on its own system.
 
 ## The GTM workflow the fleet runs
 
-| When | Role | Does | Gate |
+| When | Vertical | Does | Gate |
 |---|---|---|---|
-| Daily, 07:00 | GTM analyst | Reads yesterday's commits, runs, decisions and funnel; drafts one post and the day's digest | You approve, edit or drop the post |
-| Daily, 07:30 | GTM analyst | Competitor watch: what rivals shipped, a short diff | None (read-only) |
-| On approval | GTM analyst | Schedules the approved post (LinkedIn, X) | Already approved |
-| Weekly, Monday | Experimenter | Reads the funnel and proposes the one next bet for the site | You approve |
-| Each new run | Writer | Turns a finished run into a showcase entry (before/after, cost, result) | You approve |
+| Daily, 07:00 | GTM | Reads yesterday's commits, runs, decisions and funnel; drafts one post and the day's digest | You approve, edit or drop the post |
+| Daily, 07:30 | Research | Competitor watch: what rivals shipped, a short diff | None (read-only) |
+| On approval | GTM | Schedules the approved post (LinkedIn, X) | Already approved |
+| Weekly, Monday | Growth | Reads the funnel and proposes the one next bet for the site | You approve |
+| Each new run | GTM | Turns a finished run into a showcase entry (before/after, cost, result) | You approve |
 
 Content pillars, one post a day in launch week:
 1. **Show the run:** a before/after with its cost and result.
@@ -63,6 +63,9 @@ Content pillars, one post a day in launch week:
 Channels: the founder's LinkedIn (main), X, GitHub (the repo and the plugin), and agents
 (llms.txt, a markdown twin of every docs page). Show HN and Product Hunt wait until there are real
 runs to show, probably the week after.
+
+Every day the **Orchestrator** collects the day's gates into one card on `/mission`, so the
+founder rules once.
 
 ## Calendar
 

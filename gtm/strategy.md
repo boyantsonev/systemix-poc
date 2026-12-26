@@ -15,6 +15,8 @@ You don't wire it from blank nodes. You pick a workflow that already works and t
 
 ## 1b. The layers: design is the foundation, not one category
 
+(The catalogue's shelves follow the fleet's verticals in §4; the four layers below are how they stack.)
+
 The catalogue sits on top of the product's **design system**, and every workflow reads it first.
 That's what makes Systemix more than a workflow store: the three pillars are deploy a design system,
 keep it from rotting, and orchestrate design sprints.
@@ -57,22 +59,34 @@ named the builder first; the author side is new and needs its own interviews.
 - **Author:** "Your process, as a product." Reach, a public record of results, paid setup work.
 - **Everyone:** the agent is trusted because it can't rule. The gate model is the brand promise.
 
-## 4. What the "system" fleet is
+## 4. What the "system" fleet is: one agent per vertical
 
-The fleet is **Systemix's own set of role agents**, each a workflow in the marketplace, run by one
-orchestrator, with a person at the gates:
+The fleet is **one agent per vertical**, each owning its jobs end to end. The orchestrator runs
+them as one loop, and a person rules at every gate. The catalogue is organised the same way, so
+a vertical is both an agent and a shelf of workflows.
 
-| Role | Does | Never does |
-|---|---|---|
-| Design system steward | Keeps tokens, rules and components; finds drift | Change a rule on its own |
-| UI reviewer | Checks every change against the rules (the engine spike) | Approve its own fix |
-| Prototyper | Builds variants to compare on the canvas | Pick the winner |
-| UX writer + researcher | Copy, interviews, synthesis | Invent evidence |
-| GTM analyst | Funnels, competitor watch, the weekly digest | Post without a person |
-| Experimenter | Frames bets, sets thresholds, reads results | Close an experiment |
+| Vertical | Agent owns | Jobs (workflows) | Gate it stops at | Never does |
+|---|---|---|---|---|
+| **System** (the foundation) | The design system in `design/`: tokens, components, rules, decisions | Set up a design system · Design audit · Drift guard · UI reviewer · Claude Design sync · System docs | You approve a new rule, token or component | Change a rule on its own |
+| **Product** | Screens, flows and copy, built on the system | Design sprint · Prototype variants · UX copy review · Accessibility review | You pick the direction | Pick the winner |
+| **Research** | What users and the market say | Five interviews · Synthesis · Competitor watch · Desk research | You decide what it means | Invent evidence |
+| **Growth** | Experiments and the funnel | Pricing test · Next bet · Growth audit · Funnel wiring (PostHog) | You close the experiment | Close an experiment |
+| **GTM** | Getting it to people | Launch week · Daily post · Weekly digest · Showcase entry | You approve every post | Post without a person |
+| **Engineering** | Code that ships the decisions | Build from an agreed design · Review a PR · Tests and CI · Release | You merge | Merge its own PR |
+| **Orchestrator** | The loop across all verticals | Status · Next step · Route work to a vertical · Prepare the gate brief | It never rules; it stops at every gate | Skip a gate |
 
-"The fleet" is also the bundle: install all six and you have a working product team's process.
-Each role is free on its own; the bundle wired to your product is what's paid (see 6).
+How they connect: Research feeds Product and Growth; Product builds on System; Engineering ships
+what Product and Growth agreed; Growth measures it; GTM tells people; every decision is written
+back to System. The orchestrator keeps the order and asks the right person.
+
+What exists today: System, Growth and the Orchestrator are mostly built (the skills, `systemix
+loop`, the studio's `loops` gates). Product, Research and GTM are partly built as skills.
+Engineering is Claude Code itself plus the repo's CI. No vertical is a separate agent product yet;
+each is a set of skills with one owner role.
+
+"The fleet" is also the bundle: install every vertical and you have a working product team's
+process. Each workflow is free on its own; the whole fleet wired to your product is what's paid
+(see 6).
 
 ## 5. The network effect
 
