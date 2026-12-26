@@ -21,7 +21,11 @@ that comes out of them.
 | 4 | Brand: the look and feel | `brand.md` | draft, **to agree** |
 | 5 | Content strategy: pillars, formats, channels, cadence | `content-strategy.md` | after 2–4 |
 | 6 | The content itself | `content/` | after 5 |
-| 7 | The content operation as a workflow (it runs on Systemix: the demo of itself) | `ops-workflow.md` | after 5 |
+| 7 | The content operation as a workflow (it runs on Systemix: the demo of itself) | `launch-plan.md` (GTM workflow section) | draft |
+| 8 | **Launch: 4–7 Jan 2027** | `launch-plan.md` | draft, **to agree** |
+
+Decision 2026-12-26: both canvas directions stay. A is the marketing site, B is the docs and the
+product (the workflow catalogue). See `launch-plan.md`.
 
 ## How it ties to what exists
 
