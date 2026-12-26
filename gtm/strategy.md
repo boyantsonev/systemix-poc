@@ -5,13 +5,35 @@
 **21st gives your agent taste. Systemix gives your agent a way of working.**
 
 Systemix is a marketplace of ready-made agentic workflows for building and growing a product.
-Each one covers product, design, GTM, testing or experimentation. Each is a preset you can customise
+They sit on the product's own design system, which every workflow reads first and writes back to. They cover design systems, UI/UX, product, experiments and GTM. Each is a preset you can customise
 through a structured setup, documented, previewed on a canvas, and proven by the runs it has done.
 Your own agent (Claude Code, Codex, Cursor) runs them, and a person rules at every gate.
 
 For the category question ("is it n8n?"): n8n and other workflow tools connect any app to any app.
 Systemix does one job, product work, with the opinions built in: roles, rules, gates and evidence.
 You don't wire it from blank nodes. You pick a workflow that already works and tune it.
+
+## 1b. The layers: design is the foundation, not one category
+
+The catalogue sits on top of the product's **design system**, and every workflow reads it first.
+That's what makes Systemix more than a workflow store: the three pillars are deploy a design system,
+keep it from rotting, and orchestrate design sprints.
+
+| Layer | What it is | Workflows |
+|---|---|---|
+| **1. Design system (the foundation)** | `design/` in the product's repo: `DESIGN.md`, `tokens.css`, `guardrails.mdx`, components, `decisions/`. The rules plus the reasons, written for agents. Every workflow reads it before acting and writes its decision back. | Set up a design system (`/design-interview`, `init`) · Design audit · Drift guard (`/drift-report`) · UI reviewer · Sync a Claude Design output |
+| **2. Product design (UI/UX)** | The work done on top of the system: screens, flows, copy, research, accessibility | Design sprint (frame → diverge on a canvas → decide) · Prototype variants · UX copy review · Accessibility review · Five interviews |
+| **3. Product and growth** | Bets measured against the product | Pricing test · Next bet · Growth audit |
+| **4. GTM** | Getting it to people | Competitor watch · Weekly digest · Launch week |
+
+Layers 2–4 get better because layer 1 remembers. A sprint's decision becomes a rule, a test's
+learning becomes a token or a pattern, and the next run reads them. This is our answer to 21st's
+"Taste": 21st saves what you like; Systemix keeps the whole system, its rules, and the evidence
+behind each one.
+
+On the site, the design system is also a page: the workflow catalogue (B) has a **Design system**
+view for your product, with its tokens, components, rules and decisions, drawn live from `design/`.
+That's the "design system documentation" part of the product.
 
 ## 2. Who it's for (ICP)
 

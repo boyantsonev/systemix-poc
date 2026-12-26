@@ -21,19 +21,27 @@ in one place (`/mission` or a GitHub issue), is the target cost to the founder.
 | In | Out (after launch) |
 |---|---|
 | Marketing home (A) on getsystemix.vercel.app | Outside authors publishing |
-| `/workflows` catalogue (B) with 6 seed workflows, each with a docs page | Ranking by other people's results (we show only our own runs) |
+| `/workflows` catalogue (B) with 6 seed workflows, each with a docs page, plus the **Design system** view | Ranking by other people's results (we show only our own runs) |
 | Connect your agent: one command plus a copy-paste prompt | Payments, teams, scheduled runs as a paid plan |
 | Manifesto page | The 3D force graph / OOUX canvas |
 | Showcase: Case A (method and numbers only) and this repo's own runs | Author profiles |
 | The "Launch week" workflow, running and shown live | |
 
-The 6 seed workflows, all built from skills this repo already has:
-1. UI reviewer (the engine spike, $0.08 a run, measured)
-2. Design audit (`/design-audit`)
-3. Pricing test (`/init-experiment` → `/write-variants` → `/measure` → `/close-experiment`)
-4. Next bet (`/propose-experiment`)
-5. Competitor watch (new: the daily rivals lens from the mission canvas)
-6. Launch week (new: this plan, as a workflow)
+The 6 seed workflows lead with the design layer (see `strategy.md` §1b), all built from skills
+this repo already has:
+1. **Set up a design system** (`/design-interview` + `npx @getsystemix/cli init`): `design/` in one sitting
+2. **Design audit** (`/design-audit`): drift, duplicates and a score
+3. **UI reviewer + drift guard** (the engine spike + `/drift-report`), $0.08 a run, measured
+4. **Design sprint** (frame → diverge on a canvas → decide; the 3-day sprint skill)
+5. **Pricing test** (`/init-experiment` → `/write-variants` → `/measure` → `/close-experiment`)
+6. **Launch week** (new: this plan, as a workflow)
+
+Next bet and competitor watch follow in week 2. Competitor watch still runs from day one inside the
+Launch week workflow.
+
+The catalogue (B) also gets a **Design system** view: this repo's own tokens, components, rules
+and decisions, drawn from its design files. It's the first thing a visitor sees there, because this
+repo runs on its own system.
 
 ## The GTM workflow the fleet runs
 
@@ -47,9 +55,10 @@ The 6 seed workflows, all built from skills this repo already has:
 
 Content pillars, one post a day in launch week:
 1. **Show the run:** a before/after with its cost and result.
-2. **The manifesto:** one belief a day, with the proof behind it.
-3. **Workflow of the day:** one seed workflow and one command to try it.
-4. **The meta story:** "this launch is run by the fleet". Show the approval card and the digest.
+2. **The design system as memory:** a rule, the decision behind it, and the run that made it
+3. **The manifesto:** one belief a day, with the proof behind it.
+4. **Workflow of the day:** one seed workflow and one command to try it.
+5. **The meta story:** "this launch is run by the fleet". Show the approval card and the digest.
 
 Channels: the founder's LinkedIn (main), X, GitHub (the repo and the plugin), and agents
 (llms.txt, a markdown twin of every docs page). Show HN and Product Hunt wait until there are real
@@ -65,7 +74,7 @@ runs to show, probably the week after.
 | 30 Dec–1 Jan | Connect PostHog, the post scheduler and the API key; dry run of the daily loop | Founder connects, agent runs |
 | 2–3 Jan | Draft the launch-week posts (4–7 Jan); founder approves them; final checks | Agent drafts, founder rules |
 | **Mon 4 Jan** | Site live. Post 1: the manifesto | Fleet, approved |
-| Tue 5 Jan | Post 2: the UI reviewer, show the run | Fleet, approved |
+| Tue 5 Jan | Post 2: set up a design system in one sitting, then the UI reviewer holds the line. Show the run | Fleet, approved |
 | Wed 6 Jan | Post 3: the meta story, this launch runs itself | Fleet, approved |
 | Thu 7 Jan | Post 4: workflow of the day + first digest of launch week | Fleet, approved |
 
